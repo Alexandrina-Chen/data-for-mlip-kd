@@ -1,0 +1,112 @@
+backend:
+  batch_size: 100
+  batch_size_reduction: 'True'
+  batch_size_reduction_factor: 2
+  display_step: 50
+  evaluator: tensorpot
+cutoff: 6
+data:
+  filename: synthetic-training-set.pckl.gzip
+  test_size: 0.1
+  reference_energy: auto
+fit:
+  loss:
+    L1_coeffs: 0
+    L2_coeffs: 0
+    kappa: 0.9
+    w0_rad: 0
+    w1_coeffs: 1
+    w1_rad: 0
+    w2_coeffs: 1
+    w2_rad: 0
+  maxiter: 1000
+  optimizer: BFGS
+  repulsion: auto
+  trainable_parameters: ALL
+  ## LADDER SCHEME (i.e. hierarchical fitting) ##      
+  ## enables hierarchical fitting (LADDER SCHEME), that sequentially add specified number of B-functions (LADDER STEP)    
+  ladder_step: 100
+  ladder_type: body_order
+metadata:
+  purpose: Potential fit
+potential:
+  bonds:
+    ALL:
+      NameofCutoffFunction: cos
+      dcut: 0.01
+      radbase: ChebPow
+      radparameters:
+      - 5.25
+      rcut: 6.0
+  deltaSplineBins: 0.001
+  elements:
+  - H
+  - O
+  embeddings:
+    ALL:
+      fs_parameters:
+      - 1
+      - 1
+      - 1
+      - 0.5
+      ndensity: 2
+      npot: FinnisSinclairShiftedScaled
+  functions:
+    number_of_functions_per_element: 1000
+    ALL:
+      lmax_by_orders:
+      - 0
+      - 2
+      - 2
+      - 1
+      - 1
+      nradmax_by_orders:
+      - 15
+      - 3
+      - 2
+      - 1
+      - 1
+    UNARY:
+      lmax_by_orders:
+      - 0
+      - 3
+      - 3
+      - 2
+      - 2
+      - 1
+      nradmax_by_orders:
+      - 15
+      - 6
+      - 4
+      - 3
+      - 2
+      - 2
+    BINARY:
+      lmax_by_orders:
+      - 0
+      - 3
+      - 2
+      - 1
+      - 1
+      - 0
+      nradmax_by_orders:
+      - 15
+      - 6
+      - 3
+      - 2
+      - 2
+      - 1
+    TERNARY:
+      lmax_by_orders:
+      - 0
+      - 2
+      - 2
+      - 1
+      - 1
+      nradmax_by_orders:
+      - 15
+      - 3
+      - 3
+      - 2
+      - 1
+seed: 42

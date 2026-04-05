@@ -1,0 +1,82 @@
+#------------------------------------------------------------------#
+#                          Basic Settings                          #
+#------------------------------------------------------------------#
+# set units; metal: distance = Angstroms; time = picoseconds; energy = eV; pressure = bars; temperature = Kelvin; mass = grams/mole
+units metal
+
+# other basic settings
+dimension 3
+boundary p p p
+atom_style atomic
+
+# read data/restart
+read_restart last.restart
+# read_data last.data
+
+# read ACE pair style
+pair_style pace 
+pair_coeff * * output_potential.yaml H O
+
+# or ML-IAP pair style for TiO2-water system
+# pair_style    mliap unified  tio2_finetune_stagetwo.model-mliap_lammps.pt 0
+# pair_coeff    * * H O Ti
+
+# or symmetrix pair style for TiO2-water system
+# pair_style    symmetrix/mace
+# pair_coeff    * * tio2_small_stagetwo-1-8-22.json H O Ti
+
+#------------------------------------------------------------------#
+#                             Variables                            #
+#------------------------------------------------------------------#
+variable   temp_init    equal    273.15 # initial temperature in K
+variable   temp_final   equal    273.15 # final temperature in K
+variable   press_init   equal    1 # initial pressure in bar
+variable   press_final  equal    1 # final pressure in bar
+variable   dt           equal    0.0005 # timestep in ps
+variable   npt_steps    equal    2000000 # number of NPT steps
+
+#------------------------------------------------------------------#
+#                        NPT Equalibration                         #
+#------------------------------------------------------------------#
+# reset timestep
+reset_timestep 0
+
+# timestep
+timestep ${dt} # ps
+
+# fix for NPT ensemble
+fix fNPT all npt temp ${temp_init} ${temp_final} $(100.0*dt) iso ${press_init} ${press_final} $(1000.0*dt)
+
+# fix for NVT ensemble
+# fix fNVT all nvt temp 330.0 330.0 $(100.0*dt) # T_init T_final Tdamp; Tdamp ~ 100*dt
+
+# fix for plumed
+# fix fPLUMED all plumed plumedfile plumed.dat outfile plumed.out
+
+# output thermo info
+thermo 100
+# thermo_style custom step etotal ke temp pe press pxx pyy pzz pxy pxz pyz lx ly lz v_max_pace_gamma density spcpu
+thermo_style custom step etotal ke temp pe press pxx pyy pzz pxy pxz pyz lx ly lz density spcpu
+
+# dump structure
+dump dNPT all custom 2000 npt.lammpstrj id type element xu yu zu fx fy fz # f_pace_gamma
+dump_modify dNPT sort id element H O format float %18.12g
+
+# start the nvt run
+run ${npt_steps} # 0.0005 ps/timestep * 1000000 timesteps = 500 ps = 0.5 ns
+
+# write restart file
+write_restart npt.restart
+
+# write data file
+write_data npt.data
+
+# clean up 
+unfix fNPT
+undump dNPT 
+
+
+#------------------------------------------------------------------#
+#                           Finalization                           #
+#------------------------------------------------------------------#
+print "---- LAMMPS: Production Done ----"

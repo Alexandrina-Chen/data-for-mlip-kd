@@ -1,0 +1,2 @@
+*.extxyz.gz filter=lfs diff=lfs merge=lfs -text
+*.pckl.gzip filter=lfs diff=lfs merge=lfs -text

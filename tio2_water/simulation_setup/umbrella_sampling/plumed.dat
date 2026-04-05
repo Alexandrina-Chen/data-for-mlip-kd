@@ -1,0 +1,16 @@
+# set up units to be the same as real in lammps
+UNITS LENGTH=A TIME=fs ENERGY=kcal/mol
+# RESTART
+
+DISTANCES ...
+LABEL=d
+GROUPA=57
+GROUPB=181-562:3,182-563:3
+MIN={BETA=500.} 
+... DISTANCES
+
+res: RESTRAINT ARG=d.min AT=1.00 KAPPA=400
+
+# monitor the two variables and the metadynamics bias potential
+PRINT STRIDE=10 ARG=d.*,res.*  FILE=COLVAR
+
