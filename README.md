@@ -1,7 +1,9 @@
-# Data for: Fast and accurate atomistic modeling for materials via transfer learning and knowledge distillation
+# Data for: Distilling first-principles accuracy into compact machine learning potentials for condensed-phase chemistry
 
 
 This repository contains trained models, distillation datasets, and simulation input files for reproducing the results in the paper.
+
+**Paper:** [arXiv:2606.06848](https://arxiv.org/abs/2606.06848)
 
 ## Repository Structure
 
@@ -65,10 +67,22 @@ This repository contains trained models, distillation datasets, and simulation i
 ## Citation
 
 If you use this data, please cite:
-```
-[citation to be added upon publication]
+```bibtex
+@misc{chen2026distilling,
+      title         = {Distilling first-principles accuracy into compact machine learning potentials for condensed-phase chemistry},
+      author        = {Chen, Sijia and O'Neill, Niamh and Shi, Benjamin X. and Kapil, Venkat},
+      year          = {2026},
+      eprint        = {2606.06848},
+      archivePrefix = {arXiv},
+      primaryClass  = {physics.chem-ph},
+      doi           = {10.48550/arXiv.2606.06848},
+      url           = {https://arxiv.org/abs/2606.06848}
+}
 ```
 
 ## License
 
-[To be determined]
+This repository (trained models, distillation datasets, simulation inputs, and training
+scripts) is released under the [Creative Commons Attribution 4.0 International (CC-BY-4.0)](https://creativecommons.org/licenses/by/4.0/)
+license. See the [LICENSE](LICENSE) file for details. If you use these materials, please
+attribute them by citing the paper above.
